@@ -105,6 +105,59 @@ void *api_hook(const char *dll, const char *fn, void *nf)
     return iat_hook(dll, fn, nf);
 }
 
+/* ---- 訳ファイルの振り向け ----
+ * ゲームが読むファイルを、ゲームのフォルダに置いた訳のフォルダから読ませる（ゲームのファイルは書き換えない）。
+ * 探す順: JPN1052_diff\Darkest Hour\… → JPN1051_classic_a02\Darkest Hour\… → ゲーム本来のファイル */
+static const char *const k_trdirs[] = { "JPN1052_diff\\Darkest Hour\\", "JPN1051_classic_a02\\Darkest Hour\\" };
+static char g_base[MAX_PATH];   /* ゲームのフォルダ（末尾に \） */
+static int g_baselen;
+static HANDLE (WINAPI *o_CreateFileA)(LPCSTR, DWORD, DWORD, LPSECURITY_ATTRIBUTES, DWORD, DWORD, HANDLE);
+
+static int redirect(const char *p, char *out)
+{
+    char full[MAX_PATH], *rel, *fp;
+    DWORD n, at;
+    int i;
+    if (!p || !*p) return 0;
+    n = GetFullPathNameA(p, MAX_PATH, full, &fp);
+    if (!n || n >= MAX_PATH) return 0;
+    for (rel = full; *rel; rel++) if (*rel == '/') *rel = '\\';
+    if ((int)n <= g_baselen || _strnicmp(full, g_base, g_baselen)) return 0;
+    rel = full + g_baselen;
+    if (!_strnicmp(rel, "JPN105", 6) || !_strnicmp(rel, "save games\\", 11)) return 0;
+    for (i = 0; i < 2; i++) {
+        size_t a = strlen(k_trdirs[i]);
+        if (g_baselen + a + strlen(rel) >= MAX_PATH) continue;
+        memcpy(out, g_base, g_baselen);
+        memcpy(out + g_baselen, k_trdirs[i], a);
+        strcpy(out + g_baselen + a, rel);
+        at = GetFileAttributesA(out);
+        if (at != INVALID_FILE_ATTRIBUTES && !(at & FILE_ATTRIBUTE_DIRECTORY)) return 1;
+    }
+    return 0;
+}
+
+static HANDLE WINAPI h_CreateFileA(LPCSTR p, DWORD a, DWORD s, LPSECURITY_ATTRIBUTES sa, DWORD c, DWORD f, HANDLE t)
+{
+    char alt[MAX_PATH];
+    if (c == OPEN_EXISTING && !(a & (GENERIC_WRITE | GENERIC_ALL)) && redirect(p, alt)) {
+        logf_("redirect %s", alt + g_baselen);
+        return o_CreateFileA(alt, a, s, sa, c, f, t);
+    }
+    return o_CreateFileA(p, a, s, sa, c, f, t);
+}
+
+static void redirect_init(void)
+{
+    char *e;
+    DWORD n = GetModuleFileNameA(0, g_base, MAX_PATH);
+    if (!n || n >= MAX_PATH || !(e = strrchr(g_base, '\\'))) return;
+    e[1] = 0;
+    for (e = g_base; *e; e++) if (*e == '/') *e = '\\';
+    g_baselen = (int)strlen(g_base);
+    o_CreateFileA = iat_hook("KERNEL32.dll", "CreateFileA", h_CreateFileA);
+}
+
 /* 対応する exe か（Steam 版 1.05.2）: フォント関数の先頭と版の文字列で確かめる */
 static int game_ok(void)
 {
@@ -145,6 +198,7 @@ BOOL WINAPI DllMain(HINSTANCE h, DWORD r, LPVOID p)
 #endif
     font_init();
     text_init();
+    redirect_init();
 #ifdef DHJP_TEST
     if (g_test) test_init();
 #endif

@@ -1,4 +1,4 @@
-# build/glyphs.bin を作る: 訳ファイルで使う全角文字 + JIS 第 1 水準・記号・かなの字形を、行の高さ別の組で
+# build/glyphs.bin を作る: Shift_JIS(cp932) の全角の字すべて + 半角カナ（外字）の字形を、行の高さ別の組で
 #   'DHJF' u32 nsets; 各組: u16 cw, u16 ch, u16 adv, i16 yoff, u32 n, u16 code[n] (+詰め), 4bit 濃さ [n][ch][(cw+1)/2]
 import os, sys, struct, glob
 from PIL import Image, ImageDraw, ImageFont
@@ -29,7 +29,8 @@ def charset():
                     if (0x81 <= c <= 0x9f or 0xe0 <= c <= 0xfc) and 0x40 <= b[i + 1] <= 0xfc and b[i + 1] != 0x7f:
                         cs.add((c << 8) | b[i + 1]); i += 2
                     else: i += 1
-    for lead in list(range(0x81, 0x85)) + list(range(0x88, 0x99)):
+    # 利用者が訳文を書き換えても出るように、Shift_JIS(cp932) の全角の字を全部入れる
+    for lead in list(range(0x81, 0xa0)) + list(range(0xe0, 0xf0)) + list(range(0xfa, 0xfd)):
         for t in range(0x40, 0xfd):
             if t == 0x7f: continue
             code = (lead << 8) | t
@@ -104,7 +105,11 @@ def main():
                 ImageDraw.Draw(im).text((0, (chh - (a_ + d_)) // 2), ch, font=hf, fill=255)
             elif kind == 'bdf':
                 im = bdf_img(g, ch, cw, chh, asc)
-                if im is None: continue
+                if im is None:   # BDF に無い字（NEC・IBM の拡張など）は TTF で同じ大きさに描く
+                    hf = ImageFont.truetype(os.path.join(FONT, 'BIZUDGothic-Regular.ttf'), chh)
+                    im = Image.new('L', (cw, chh), 0)
+                    a_, d_ = hf.getmetrics()
+                    ImageDraw.Draw(im).text((0, (chh - (a_ + d_)) // 2), ch, font=hf, fill=255)
             else:
                 im = Image.new('L', (cw, chh), 0)
                 d = ImageDraw.Draw(im)
