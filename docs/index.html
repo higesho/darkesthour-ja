@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darkest Hour 日本語化パッチ</title>
+<meta name="description" content="Darkest Hour: A Hearts of Iron Game の Steam 版（1.05.2）を日本語で遊べるようにする、非公式のファンメイド日本語化パッチ。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Darkest Hour 日本語化パッチ">
+<meta property="og:description" content="Darkest Hour: A Hearts of Iron Game の Steam 版（1.05.2）を日本語で遊べるようにする、非公式のファンメイド日本語化パッチ。">
+<meta property="og:url" content="https://higesho.github.io/darkesthour-ja/">
+<meta property="og:image" content="https://higesho.github.io/darkesthour-ja/img/start.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="jpn" id="jpn"><div class="jpn-band"><a class="jpn-home" href="https://higesho.github.io/ja/">日本語化プロジェクト</a></div></header>
+<script src="https://higesho.github.io/ja/nav.js"></script>
+
+<main class="band">
+<section class="hero">
+<p class="sub">Darkest Hour: A Hearts of Iron Game</p>
+<h1>Darkest Hour 日本語化パッチ</h1>
+<p class="tag">「Darkest Hour: A Hearts of Iron Game」の Steam 版（1.05.2）を日本語で遊べるようにする、非公式のファンメイド日本語化パッチです。
+DH 1.05.1 用に作られた有志の和訳「JPN1051_classic_a02」（クラシック α02）を、日本語を表示する DLL と、Steam 版 1.05.2 に合わせる差分ファイルといっしょにまとめました。
+メニューやシナリオ・国の解説、ゲームの中の報告やヒント、技術・生産・外交の画面、地方や人物の名前などが日本語になります。</p>
+<p><a class="dl" href="https://github.com/higesho/darkesthour-ja/releases/latest">ダウンロード（GitHub）</a> <a href="https://store.steampowered.com/app/73170/">Steam のストアページ</a></p>
+</section>
+
+<div class="text">
+<h2>どんなゲーム？</h2>
+<p>Darkest Hour は、Paradox Interactive の「ハーツ・オブ・アイアン II」のエンジンをもとに、ファンの開発チームが作り直した大戦略ゲームです。2011 年に発売されました。</p>
+<p>第一次世界大戦の 1914 年から第二次世界大戦の終わりまで、いくつものシナリオがあり、世界のどの国でも選んで遊べます。陸・海・空の軍を動かし、技術を研究し、工場で生産し、外交や諜報で同盟を結んだり戦争を仕掛けたりしながら、自分の国を導きます。</p>
+</div>
+
+<h2>画面</h2>
+<div class="shots">
+  <figure><img src="img/title.png" alt="タイトルのメニュー画面" loading="lazy"><figcaption>タイトル</figcaption></figure>
+  <figure><img src="img/scenario.png" alt="シナリオと国を選ぶ画面と日本の解説" loading="lazy"><figcaption>シナリオと国の選択</figcaption></figure>
+  <figure><img src="img/start.png" alt="ゲーム開始時の目標の説明と内務省からの報告" loading="lazy"><figcaption>ゲームの始まり</figcaption></figure>
+  <figure><img src="img/hint.png" alt="ゲームのヒントの窓と地方の説明" loading="lazy"><figcaption>ヒント</figcaption></figure>
+  <figure><img src="img/tooltip.png" alt="地図の上の地方の説明" loading="lazy"><figcaption>地図と説明</figcaption></figure>
+  <figure><img src="img/production.png" alt="生産の画面" loading="lazy"><figcaption>生産</figcaption></figure>
+  <figure><img src="img/diplomacy.png" alt="外交の画面と閣僚の一覧" loading="lazy"><figcaption>外交</figcaption></figure>
+</div>
+
+<div class="text">
+<h2>入れ方</h2>
+<p>和訳はゲームのファイルを上書きします。念のため、ゲームのフォルダを丸ごと別の場所へコピーしておくと安心です。
+ゲームのフォルダ（<code>Darkest Hour.exe</code> があるフォルダ）は、Steam のライブラリでゲームを右クリック →「管理」→「ローカルファイルを閲覧」で開けます。</p>
+<ol>
+<li>ダウンロードした <code>DarkestHour_JP.zip</code> の中の <code>JPN1051_classic_a02\Darkest Hour</code> の中身を、ゲームのフォルダへ上書きコピーします。</li>
+<li><code>JPN1052_diff\Darkest Hour</code> の中身を、同じくゲームのフォルダへ上書きコピーします。必ず 1 の後に入れてください。</li>
+<li><code>winmm.dll</code> を、ゲームのフォルダに置きます。</li>
+<li>いつもどおり Steam から起動します。ランチャーの「MOD選択」は「Darkest Hour Full」のままで遊べます。</li>
+</ol>
+
+<h2>外し方</h2>
+<ol>
+<li>ゲームのフォルダから <code>winmm.dll</code> を消します。</li>
+<li>Steam のライブラリでゲームを右クリック →「プロパティ」→「インストール済みファイル」→「ゲームファイルの整合性を確認」を押すと、和訳で上書きしたファイルが英語版に戻ります。</li>
+</ol>
+<p><code>winmm.dll</code> を消しただけだと、和訳のファイルが残っているため文字化けします。</p>
+
+<h2>遊ぶときの注意</h2>
+<ul>
+<li>有志の和訳に入っている説明書には「Steam 版はサポート外」とありますが、これは元の和訳の話です。このパッチについて、元の和訳の作者の方へ問い合わせることはご遠慮ください。</li>
+<li>和訳に入っている Options フォルダ（Modern chara / No prefix / Traditional UI）は 1.05.1 用です。1.05.2 では確かめていないので、入れないでください。</li>
+<li>Europa Engine Patcher など、元の和訳で使っていた表示用のツールは要りません。</li>
+<li>元の和訳と同じく、イベントの本文と初期配置の部隊名は英語です。地図の上の地名は絵なので英語のままです。</li>
+<li>1.05.2 で増えた文の一部（MOD を選ばずに遊ぶときの画面など）は英語のままです。</li>
+<li>日本語化する前に作ったセーブデータでの動作は確かめていません。</li>
+<li>Steam の更新でファイルが英語に戻ったときは、入れ直してください。</li>
+<li>確認した版は Steam 版 1.05.2（KVZZ）です。exe が違う版のときは、<code>winmm.dll</code> は何もせずに英語のまま動きます。</li>
+</ul>
+
+<h2>更新履歴</h2>
+<ul>
+<li>v1.0（2026-12-03）… 最初の公開。</li>
+</ul>
+
+<h2>ご意見・不具合の報告</h2>
+<p>表示の不具合などに気づいたら、<a href="https://github.com/higesho/darkesthour-ja/issues">GitHub の Issues</a> で教えてください。</p>
+
+<h2>クレジット</h2>
+<ul>
+<li>和訳: 「JPN1051_classic_a02」（DH 1.05.1 用 和訳 クラシック α02）の訳者の皆さん。クレジットは zip の中の <code>JPN1051_classic_a02\Documents\Guides\Manual\Credit.txt</code> にあります。</li>
+<li>日本語の文字は、次のフォントから作った絵を <code>winmm.dll</code> に入れて使っています。ライセンスは zip の中のファイルをご覧ください。
+  <ul>
+  <li>BIZ UDGothic（Copyright 2022 The BIZ UDGothic Project Authors、SIL Open Font License 1.1）… <code>BIZUDGothic_OFL.txt</code></li>
+  <li>東雲フォント（The Electronic Font Open Laboratory、パブリックドメイン）… <code>shinonome_LICENSE.txt</code></li>
+  <li>美咲フォント（Copyright(C) 2002-2021 Num Kadoma）… <code>misaki_LICENSE.txt</code></li>
+  </ul></li>
+<li>このパッチの使用は自己責任でお願いします。</li>
+</ul>
+</div>
+</main>
+
+<footer class="foot"><div class="band">
+  <p>非公式のファン翻訳です。開発元・販売元とは関係ありません。</p>
+  <p>Darkest Hour の権利は原作の権利者にあります。ゲームの画像・文章・データの権利は原作の権利者にあります。</p>
+</div></footer>
+</body>
+</html>
